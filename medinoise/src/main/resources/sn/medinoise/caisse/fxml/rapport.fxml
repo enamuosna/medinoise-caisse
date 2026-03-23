@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.medinoise.caisse.controller.RapportController"
+            stylesheets="@../css/medinoise.css"
+            prefWidth="900" prefHeight="680"
+            style="-fx-background-color:#F5EEE4;">
+
+    <!-- Header -->
+    <top>
+        <HBox style="-fx-background-color:#3D2010; -fx-padding:16 24;" alignment="CENTER_LEFT" spacing="14">
+            <Label text="📊" style="-fx-font-size:22px;"/>
+            <VBox>
+                <Label text="RAPPORT DE CAISSE" style="-fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill:#F5C97A;"/>
+                <Label fx:id="lblDateRapport" text=""
+                       style="-fx-font-size:11px; -fx-text-fill:rgba(245,201,122,0.7);"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <DatePicker fx:id="dpDate" style="-fx-pref-height:36px;"/>
+            <Button text="🔄 Actualiser" styleClass="btn-topbar" onAction="#onActualiser"/>
+            <Button text="🖨 Imprimer" styleClass="btn-topbar" onAction="#onImprimer"/>
+            <Button text="✕ Fermer" styleClass="btn-topbar-danger" onAction="#onFermer"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color:#F5EEE4; -fx-border-color:transparent;">
+            <VBox spacing="16" style="-fx-padding:20;">
+
+                <!-- Cartes résumé -->
+                <GridPane hgap="14" vgap="14">
+                    <!-- CA Total -->
+                    <VBox styleClass="rapport-card" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                          GridPane.hgrow="ALWAYS" spacing="6">
+                        <Label text="CHIFFRE D'AFFAIRES" styleClass="rapport-titre"/>
+                        <Label fx:id="lblCaTotal" text="0 F" styleClass="rapport-valeur-vert"/>
+                        <Label fx:id="lblNbTickets" text="0 tickets" style="-fx-font-size:12px; -fx-text-fill:#7A6255;"/>
+                    </VBox>
+                    <!-- Espèces -->
+                    <VBox styleClass="rapport-card" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                          GridPane.hgrow="ALWAYS" spacing="6">
+                        <Label text="ESPÈCES" styleClass="rapport-titre"/>
+                        <Label fx:id="lblEspeces" text="0 F" styleClass="rapport-valeur"/>
+                        <Label text="💵" style="-fx-font-size:18px;"/>
+                    </VBox>
+                    <!-- Wave -->
+                    <VBox styleClass="rapport-card" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                          GridPane.hgrow="ALWAYS" spacing="6">
+                        <Label text="WAVE" styleClass="rapport-titre" style="-fx-text-fill:#006064;"/>
+                        <Label fx:id="lblWave" text="0 F" styleClass="rapport-valeur-bleu"/>
+                        <Label text="〰" style="-fx-font-size:18px; -fx-text-fill:#00B4D8;"/>
+                    </VBox>
+                    <!-- Orange Money -->
+                    <VBox styleClass="rapport-card" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                          GridPane.hgrow="ALWAYS" spacing="6">
+                        <Label text="ORANGE MONEY" styleClass="rapport-titre" style="-fx-text-fill:#E65100;"/>
+                        <Label fx:id="lblOm" text="0 F" styleClass="rapport-valeur"
+                               style="-fx-text-fill:#FF6900;"/>
+                        <Label text="🟠" style="-fx-font-size:18px;"/>
+                    </VBox>
+                    <!-- Free Money -->
+                    <VBox styleClass="rapport-card" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                          GridPane.hgrow="ALWAYS" spacing="6">
+                        <Label text="FREE MONEY" styleClass="rapport-titre" style="-fx-text-fill:#B71C1C;"/>
+                        <Label fx:id="lblFree" text="0 F" styleClass="rapport-valeur"
+                               style="-fx-text-fill:#E30613;"/>
+                        <Label text="🔴" style="-fx-font-size:18px;"/>
+                    </VBox>
+                    <!-- Fond de caisse -->
+                    <VBox styleClass="rapport-card" GridPane.columnIndex="2" GridPane.rowIndex="1"
+                          GridPane.hgrow="ALWAYS" spacing="6">
+                        <Label text="FOND DE CAISSE" styleClass="rapport-titre"/>
+                        <Label fx:id="lblFondCaisse" text="0 F" styleClass="rapport-valeur"/>
+                        <Label text="🏦" style="-fx-font-size:18px;"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Tableau des ventes -->
+                <VBox styleClass="rapport-card" spacing="10">
+                    <Label text="DÉTAIL DES VENTES" styleClass="rapport-titre"/>
+                    <TableView fx:id="tvVentes" prefHeight="280">
+                        <columns>
+                            <TableColumn fx:id="colTicket" text="N° Ticket" prefWidth="160"/>
+                            <TableColumn fx:id="colHeureV" text="Heure" prefWidth="70"/>
+                            <TableColumn fx:id="colClientV" text="Client" prefWidth="130"/>
+                            <TableColumn fx:id="colModeV" text="Mode Paiement" prefWidth="120"/>
+                            <TableColumn fx:id="colMontantV" text="Montant TTC" prefWidth="110"/>
+                            <TableColumn fx:id="colStatutV" text="Statut" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Top produits -->
+                <VBox styleClass="rapport-card" spacing="10">
+                    <Label text="TOP PRODUITS DU JOUR" styleClass="rapport-titre"/>
+                    <TableView fx:id="tvTopProduits" prefHeight="180">
+                        <columns>
+                            <TableColumn fx:id="colRang" text="#" prefWidth="40"/>
+                            <TableColumn fx:id="colProduitTop" text="Produit" prefWidth="250"/>
+                            <TableColumn fx:id="colQteVendue" text="Qté vendue" prefWidth="100"/>
+                            <TableColumn fx:id="colCaProduit" text="CA" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

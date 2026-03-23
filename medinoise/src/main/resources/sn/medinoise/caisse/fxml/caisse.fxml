@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+    <?import javafx.scene.layout.*?>
+    <?import javafx.scene.control.*?>
+    <?import javafx.scene.text.*?>
+    <?import javafx.geometry.*?>
+
+    <BorderPane xmlns:fx="http://javafx.com/fxml"
+                fx:controller="sn.medinoise.caisse.controller.CaisseController"
+                stylesheets="@../css/medinoise.css"
+                prefWidth="1280" prefHeight="800">
+
+        <!-- TOPBAR -->
+        <top>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14">
+
+                <VBox alignment="CENTER_LEFT">
+                    <Label text="LA MEDINOISE" styleClass="topbar-logo"/>
+                    <Label text="Boulangerie - Patisserie" styleClass="topbar-sous"/>
+                </VBox>
+
+                <Label fx:id="lblCaisse" text="Caisse" styleClass="topbar-caisse"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblHeure" text="00:00" styleClass="topbar-heure"/>
+
+                <Separator orientation="VERTICAL"
+                           style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+                <VBox alignment="CENTER_RIGHT">
+                    <Label fx:id="lblUser" text="Utilisateur" styleClass="topbar-user"/>
+                    <Label fx:id="lblRole" text="Role"        styleClass="topbar-role"/>
+                </VBox>
+
+                <Separator orientation="VERTICAL"
+                           style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+                <Button text="Rapport"       styleClass="btn-topbar"        onAction="#onRapport"/>
+                <Button text="Historique"    styleClass="btn-topbar"        onAction="#onHistorique"/>
+                <Button fx:id="btnFermerSession"
+                        text="Fermer Caisse" styleClass="btn-topbar"        onAction="#onFermerSession"/>
+                <Button text="Deconnexion"   styleClass="btn-topbar-danger" onAction="#onDeconnexion"/>
+
+            </HBox>
+        </top>
+
+        <!-- CENTRE -->
+        <center>
+            <StackPane fx:id="rootStack">
+                <HBox>
+
+                    <!-- Zone Produits -->
+                    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color:#F5EEE4;">
+
+                        <VBox style="-fx-background-color:white; -fx-padding:10 16;
+                                     -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.07),4,0,0,2);">
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <TextField fx:id="tfRecherche"
+                                           promptText="Rechercher un produit..."
+                                           styleClass="search-field"
+                                           onKeyReleased="#onRecherche"
+                                           HBox.hgrow="ALWAYS"
+                                           maxWidth="Infinity"/>
+                                <Label text="Code-barre :"
+                                       style="-fx-font-size:12px; -fx-text-fill:#7A6255;"/>
+                                <TextField fx:id="tfCodeBarre"
+                                           promptText="Scanner..."
+                                           styleClass="search-field"
+                                           prefWidth="150"
+                                           onAction="#onCodeBarre"/>
+                            </HBox>
+
+                            <ScrollPane fitToWidth="false" fitToHeight="true"
+                                        hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                                        style="-fx-background-color:transparent;
+                                               -fx-border-color:transparent;
+                                               -fx-padding:8 0 0 0;"
+                                        prefHeight="50">
+                                <HBox fx:id="hbxCategories" spacing="8" alignment="CENTER_LEFT"
+                                      style="-fx-padding:2 0;"/>
+                            </ScrollPane>
+                        </VBox>
+
+                        <ScrollPane fx:id="spProduits" styleClass="scroll-produits"
+                                    fitToWidth="true" VBox.vgrow="ALWAYS"
+                                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+                            <FlowPane fx:id="fpProduits" hgap="12" vgap="12"
+                                      style="-fx-padding:16 14; -fx-background-color:#F5EEE4;"
+                                      prefWrapLength="800"/>
+                        </ScrollPane>
+
+                        <HBox styleClass="statusbar" spacing="20" alignment="CENTER_LEFT">
+                            <Label fx:id="lblStatutDB"   text="DB: Connecte"           styleClass="statusbar-text statusbar-ok"/>
+                            <Label fx:id="lblNbProduits" text="0 produits"              styleClass="statusbar-text"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblNbVentes"   text="0 ventes aujourd'hui"   styleClass="statusbar-text"/>
+                            <Label fx:id="lblCaTotale"   text="CA: 0 F"                styleClass="statusbar-text statusbar-ok"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Panel Ticket (droite) -->
+                    <VBox styleClass="ticket-panel" prefWidth="390">
+
+                        <HBox styleClass="ticket-header" alignment="CENTER_LEFT" spacing="12">
+                            <VBox>
+                                <Label text="TICKET EN COURS" styleClass="ticket-titre"/>
+                                <Label fx:id="lblNumTicket" text="N° ---" styleClass="ticket-numero"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblNbArticles" text="0 art."
+                                   style="-fx-font-size:11px; -fx-text-fill:rgba(245,201,122,0.8);"/>
+                        </HBox>
+
+                        <HBox style="-fx-background-color:#FDF6EC; -fx-padding:6 12;"
+                              spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfClientNom"
+                                       promptText="Nom client (optionnel)"
+                                       style="-fx-background-color:transparent;
+                                              -fx-border-color:transparent;
+                                              -fx-font-size:12px; -fx-text-fill:#5C3319;
+                                              -fx-pref-height:28px;"
+                                       HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="tfClientTel"
+                                       promptText="Telephone"
+                                       prefWidth="120"
+                                       style="-fx-background-color:transparent;
+                                              -fx-border-color:transparent;
+                                              -fx-font-size:12px; -fx-text-fill:#5C3319;
+                                              -fx-pref-height:28px;"/>
+                        </HBox>
+
+                        <TableView fx:id="tvTicket" styleClass="ticket-table"
+                                   VBox.vgrow="ALWAYS"
+                                   style="-fx-pref-height:300;">
+                            <columns>
+                                <TableColumn fx:id="colProduit" text="Article" prefWidth="140" minWidth="100"/>
+                                <TableColumn fx:id="colQte"     text="Qte"     prefWidth="48"
+                                             style="-fx-alignment:CENTER;"/>
+                                <TableColumn fx:id="colPrix"    text="P.U"     prefWidth="70"
+                                             style="-fx-alignment:CENTER-RIGHT;"/>
+                                <TableColumn fx:id="colMontant" text="Total"   prefWidth="80"
+                                             style="-fx-alignment:CENTER-RIGHT;"/>
+                                <TableColumn fx:id="colAction"  text=""        prefWidth="38" minWidth="38"/>
+                            </columns>
+                            <placeholder>
+                                <VBox alignment="CENTER" spacing="8" style="-fx-padding:30;">
+                                    <Label text="Ticket vide"
+                                           style="-fx-font-size:14px; -fx-text-fill:#C8B09A;"/>
+                                    <Label text="Selectionnez des produits"
+                                           style="-fx-font-size:11px; -fx-text-fill:#C8B09A;"/>
+                                </VBox>
+                            </placeholder>
+                        </TableView>
+
+                        <VBox styleClass="totaux-zone" spacing="5">
+                            <HBox>
+                                <Label text="Sous-total HT :" styleClass="totaux-label" HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="lblMontantHt" text="0 F" styleClass="totaux-ligne"/>
+                            </HBox>
+                            <HBox>
+                                <Label text="TVA (18%) :" styleClass="totaux-label" HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="lblMontantTva" text="0 F" styleClass="totaux-ligne"/>
+                            </HBox>
+                            <HBox fx:id="hbxRemise" visible="false" managed="false">
+                                <Label text="Remise :" styleClass="totaux-label"
+                                       style="-fx-text-fill:#E65100;" HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="lblRemise" text="0 F"
+                                       style="-fx-font-weight:bold; -fx-text-fill:#E65100;"/>
+                            </HBox>
+                            <Separator/>
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="TOTAL A PAYER" styleClass="total-ttc-label"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="lblTotalTtc" text="0 F" styleClass="total-ttc-montant"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- ✅ FIX DEFINITIF :
+                             - text="\%" : le \ echappe le prefixe special FXML (% = cle ResourceBundle)
+                             - Suppression de tous les emojis des attributs text= (source de bugs FXML)
+                        -->
+                        <HBox style="-fx-padding:10 12; -fx-background-color:white;" spacing="8">
+
+                            <Button styleClass="btn-remise" text="\%" onAction="#onRemise"
+                                    HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                                <tooltip>
+                                    <Tooltip text="Appliquer une remise"/>
+                                </tooltip>
+                            </Button>
+
+                            <Button styleClass="btn-ticket" text="Imprimer" onAction="#onImprimerTicket"
+                                    HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                                <tooltip>
+                                    <Tooltip text="Imprimer - Apercu ticket"/>
+                                </tooltip>
+                            </Button>
+
+                            <Button styleClass="btn-vider" text="Vider" onAction="#onViderTicket"
+                                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+
+                        </HBox>
+
+                        <VBox style="-fx-padding:0 12 14 12; -fx-background-color:white;" spacing="8">
+                            <Button fx:id="btnPayer" text="ENCAISSER"
+                                    styleClass="btn-payer"
+                                    maxWidth="Infinity"
+                                    onAction="#onPayer"/>
+                        </VBox>
+
+                    </VBox>
+                </HBox>
+            </StackPane>
+        </center>
+
+    </BorderPane>

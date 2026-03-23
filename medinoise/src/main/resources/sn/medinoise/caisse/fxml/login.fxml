@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="sn.medinoise.caisse.controller.LoginController"
+           styleClass="login-root"
+           stylesheets="@../css/medinoise.css"
+           prefWidth="900" prefHeight="620">
+
+    <!-- Fond décoratif -->
+    <VBox alignment="CENTER" spacing="0">
+        <Label text="🥐🍞🎂" style="-fx-font-size: 80px; -fx-opacity: 0.06;"/>
+    </VBox>
+
+    <!-- Carte de connexion -->
+    <VBox styleClass="login-card" alignment="CENTER" spacing="20"
+          maxWidth="440" StackPane.alignment="CENTER">
+
+        <!-- Logo -->
+        <VBox alignment="CENTER" spacing="6">
+            <Label text="🥐" styleClass="login-logo"/>
+            <Label text="LA MÉDINOISE" styleClass="login-titre"/>
+            <Label text="Boulangerie · Pâtisserie · Dakar" styleClass="login-sous-titre"/>
+        </VBox>
+
+        <Separator/>
+
+        <!-- Champ Matricule -->
+        <VBox spacing="4">
+            <Label text="MATRICULE" styleClass="login-label"/>
+            <TextField fx:id="tfMatricule"
+                       promptText="ex: CAI001"
+                       styleClass="login-field"
+                       onAction="#onConnexion"/>
+        </VBox>
+
+        <!-- Champ Mot de passe -->
+        <VBox spacing="4">
+            <Label text="MOT DE PASSE" styleClass="login-label"/>
+            <PasswordField fx:id="pfMotDePasse"
+                           promptText="••••••••"
+                           styleClass="login-field"
+                           onAction="#onConnexion"/>
+        </VBox>
+
+        <!-- Sélection caisse -->
+        <VBox spacing="4">
+            <Label text="CAISSE" styleClass="login-label"/>
+            <ComboBox fx:id="cbCaisse"
+                      promptText="Sélectionner une caisse…"
+                      styleClass="login-field"
+                      maxWidth="Infinity"
+                      style="-fx-pref-height:44px; -fx-font-size:14px;"/>
+        </VBox>
+
+        <!-- Message d'erreur -->
+        <Label fx:id="lblErreur"
+               styleClass="badge-rouge"
+               wrapText="true"
+               maxWidth="Infinity"
+               visible="false"
+               managed="false"
+               style="-fx-padding:8 12; -fx-background-radius:8; -fx-alignment:center;"/>
+
+        <!-- Bouton connexion -->
+        <Button text="🔐  SE CONNECTER"
+                styleClass="btn-connexion"
+                maxWidth="Infinity"
+                onAction="#onConnexion"/>
+
+        <!-- Version -->
+        <Label text="v1.0.0 — Médinoise Digital © 2024"
+               style="-fx-font-size:10px; -fx-text-fill:#AAA8A5;"/>
+
+    </VBox>
+</StackPane>

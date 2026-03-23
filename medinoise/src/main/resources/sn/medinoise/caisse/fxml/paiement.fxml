@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="sn.medinoise.caisse.controller.PaiementController"
+           styleClass="paiement-root"
+           stylesheets="@../css/medinoise.css"
+           prefWidth="600" prefHeight="650">
+
+    <VBox styleClass="paiement-card" alignment="CENTER" spacing="18"
+          maxWidth="520" StackPane.alignment="CENTER">
+
+        <!-- Titre -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="💳" style="-fx-font-size:24px;"/>
+            <Label text="ENCAISSEMENT" styleClass="paiement-titre"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="✕" styleClass="btn-topbar"
+                    style="-fx-background-color:#F5EEE4; -fx-text-fill:#3D2010;"
+                    onAction="#onAnnuler"/>
+        </HBox>
+
+        <!-- Montant à payer -->
+        <VBox spacing="4">
+            <Label text="MONTANT À PAYER" style="-fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:#7A6255;"/>
+            <Label fx:id="lblMontantDu" text="0 FCFA" styleClass="paiement-montant" maxWidth="Infinity"/>
+        </VBox>
+
+        <!-- Modes de paiement -->
+        <VBox spacing="8">
+            <Label text="MODE DE PAIEMENT" style="-fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:#7A6255;"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="btnEspeces"
+                        styleClass="btn-mode-paiement btn-especes"
+                        onAction="#onSelectMode">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="3">
+                            <Label text="💵" style="-fx-font-size:22px;"/>
+                            <Label text="Espèces" style="-fx-font-size:11px; -fx-font-weight:bold;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnWave"
+                        styleClass="btn-mode-paiement btn-wave"
+                        onAction="#onSelectMode">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="3">
+                            <Label text="〰" style="-fx-font-size:22px; -fx-text-fill:#00B4D8;"/>
+                            <Label text="Wave" style="-fx-font-size:11px; -fx-font-weight:bold;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnOrangeMoney"
+                        styleClass="btn-mode-paiement btn-om"
+                        onAction="#onSelectMode">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="3">
+                            <Label text="🟠" style="-fx-font-size:22px;"/>
+                            <Label text="Orange Money" style="-fx-font-size:10px; -fx-font-weight:bold;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnFreeMoney"
+                        styleClass="btn-mode-paiement btn-free"
+                        onAction="#onSelectMode">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="3">
+                            <Label text="🔴" style="-fx-font-size:22px;"/>
+                            <Label text="Free Money" style="-fx-font-size:11px; -fx-font-weight:bold;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnCredit"
+                        styleClass="btn-mode-paiement btn-credit"
+                        onAction="#onSelectMode">
+                    <graphic>
+                        <VBox alignment="CENTER" spacing="3">
+                            <Label text="📒" style="-fx-font-size:22px;"/>
+                            <Label text="Crédit" style="-fx-font-size:11px; -fx-font-weight:bold;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <!-- Référence mobile money (Wave/OM/Free) -->
+        <HBox fx:id="hbxRefMobile" spacing="10" alignment="CENTER_LEFT"
+              visible="false" managed="false">
+            <Label text="Référence transaction :" style="-fx-font-size:12px; -fx-font-weight:bold; -fx-text-fill:#5C3319;"/>
+            <TextField fx:id="tfReference"
+                       promptText="ex: SN241109XXXX"
+                       style="-fx-pref-height:38px; -fx-font-size:13px;
+                              -fx-background-radius:8; -fx-border-radius:8;
+                              -fx-border-color:#D4B896; -fx-border-width:1.5; -fx-padding:6 12;"
+                       HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- Saisie montant payé + clavier -->
+        <HBox spacing="16">
+
+            <!-- Montant payé + monnaie -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="MONTANT REÇU" style="-fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:#7A6255;"/>
+                <TextField fx:id="tfMontantPaye"
+                           promptText="0"
+                           styleClass="paiement-field"
+                           prefWidth="200"
+                           onKeyReleased="#onMontantPayeChange"/>
+                <Separator/>
+                <Label text="MONNAIE À RENDRE" style="-fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:#7A6255;"/>
+                <Label fx:id="lblMonnaie" text="0 FCFA" styleClass="monnaie-rendue" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Pavé numérique -->
+            <GridPane hgap="6" vgap="6" alignment="CENTER">
+                <Button text="7" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Button text="8" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Button text="9" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Button text="4" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Button text="5" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Button text="6" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Button text="1" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Button text="2" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Button text="3" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <Button text="000" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Button text="0" styleClass="numpad-btn" onAction="#onNumpad" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Button text="⌫" styleClass="numpad-btn numpad-btn-efface" onAction="#onNumpadEff"
+                        GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <Button text="✓ EXACT" styleClass="numpad-btn numpad-btn-ok" onAction="#onMontantExact"
+                        GridPane.columnIndex="0" GridPane.rowIndex="4"
+                        GridPane.columnSpan="3" maxWidth="Infinity"
+                        style="-fx-pref-height:48px; -fx-font-size:14px;"/>
+            </GridPane>
+        </HBox>
+
+        <!-- Boutons validation -->
+        <HBox spacing="12">
+            <Button text="✗  Annuler" styleClass="btn-annuler-modal" onAction="#onAnnuler"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button fx:id="btnValider" text="✔  VALIDER L'ENCAISSEMENT"
+                    styleClass="btn-valider-paiement"
+                    onAction="#onValider"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                    style="-fx-pref-width:260px;"/>
+        </HBox>
+
+    </VBox>
+</StackPane>
